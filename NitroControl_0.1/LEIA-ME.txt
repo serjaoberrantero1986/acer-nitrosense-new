@@ -1,0 +1,46 @@
+NITROCONTROL 0.1 PREVIEW — Acer Nitro V16 ANV16-I31
+=================================================
+Primeira versão experimental, código-fonte C# / WPF (.NET Framework).
+Não é um substituto completo do NitroSense. Não remova o NitroSense ou
+os serviços/drivers Acer nesta etapa. Não há instalador nem inicialização
+com Windows nesta prévia. O pacote não inclui binário pré-compilado.
+
+1. Extraia todo o ZIP em uma pasta local (não execute de dentro do ZIP).
+2. Execute Compilar_e_abrir.cmd. Ele usa o compilador .NET Framework do Windows,
+   sem downloads nem permissões elevadas, e gera NitroControl.exe na pasta.
+   Se houver erro, envie a mensagem. O ambiente de criação não possui Windows
+   nem compilador WPF; a compilação e a execução real não foram testadas.
+3. A janela inicia em demonstração. CPU e RAM são leituras reais do Windows;
+   as ventoinhas são ilustrações, não leituras de RPM. Teste os menus e animações.
+4. Para testar o hardware, feche a demonstração. Abra PowerShell como admin e
+   execute: Stop-ScheduledTask -TaskName "Nitro AutoFan"
+   (Não desinstale a tarefa; mantenha-a parada enquanto testar o novo programa.)
+5. No NitroSense: desligue AppSync, deixe um único cenário, selecione
+   Silencioso, ventoinhas Automático, botão Ligar/deslig Turbo. Conecte a fonte.
+6. Clique com botão direito em NitroControl.exe > Executar como administrador.
+   Clique em Ativar controle real, confirme a mensagem. Teste inicialmente
+   sem jogo ou benchmark. Acompanhe os resultados e o histórico.
+7. Pressione o botão físico; o programa detecta o opMode do JSON (somente leitura).
+   Turbo: Registro 1 + WMI 0x820009. Silencioso: Registro 0 + WMI 0x410009.
+   A leitura WMI normal é a cada 60 s, com consultas extras na troca de modo,
+   na aplicação, na consulta manual ou na recuperação. A indicação é a última
+   leitura confirmada, não telemetria de RPM. A interface oficial pode divergir.
+   A ação manual Automático/Máximo pausa o acompanhamento; marque a caixa
+   novamente para voltar a acompanhar o botão. Máximo só com fonte conectada.
+   Modos diferentes de 0 e 5, perfis múltiplos ou falhas suspendem o controle.
+   Conflitos repetidos limitam as gravações (3 em 5 min, por modo).
+8. Saia pelo X da janela. O programa tenta restaurar Automático se tiver acionado
+   Máximo; aguarda o encerramento do worker. Se ocorrer falha, ou se encerrar à
+   força, selecione Automático manualmente no NitroSense e confira a rotação.
+9. Para retornar ao AutoFan anterior, feche o NitroControl antes e execute:
+   Start-ScheduledTask -TaskName "Nitro AutoFan"
+   O programa não cria tarefas, não altera BIOS, firmware, plano de energia,
+   arquivos do NitroSense nem serviços. Não acessa internet. A única escrita
+   de configuração do fabricante é o DWORD CurrentFanMode; o outro comando é
+   SetGamingFanBehavior WMI, ambos já testados individualmente no ANV16-I31.
+   Essas interfaces internas não constituem API pública suportada pela Acer.
+
+LOG: %LOCALAPPDATA%\NitroControl\NitroControl.log
+Não execute o novo e o antigo controlador juntos. Para remover o programa,
+feche-o, confirme Auto no NitroSense e apague a pasta extraída. O log é opcional.
+Não teste em outros modelos. Não altere a BIOS nem desative proteção térmica.
